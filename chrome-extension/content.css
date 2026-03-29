@@ -1,0 +1,13 @@
+/* Minimal global styles — the floating button lives in Shadow DOM.
+   This file is intentionally lightweight to avoid polluting page styles. */
+
+#cohere-transcribe-host {
+  all: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}

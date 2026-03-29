@@ -1,0 +1,9 @@
+transformers>=4.50.0
+torch
+fastapi
+uvicorn
+python-multipart
+soundfile
+librosa
+sentencepiece
+protobuf

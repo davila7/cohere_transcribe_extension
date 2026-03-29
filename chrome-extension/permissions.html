@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cohere Transcribe — Microphone Permission</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #fff7ed;
+        color: #6b4f3f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .card {
+        background: #fffaf0;
+        border: 1px solid rgba(194,65,12,0.14);
+        border-radius: 12px;
+        padding: 40px;
+        max-width: 420px;
+        text-align: center;
+      }
+      h1 { font-size: 22px; color: #7c2d12; margin-bottom: 8px; }
+      p { font-size: 14px; color: #9a7b6a; margin-bottom: 24px; line-height: 1.5; }
+      button {
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        background: #ea580c;
+        color: #fff7ed;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover { background: #f97316; }
+      button:disabled { background: #16a34a; cursor: default; }
+      .status {
+        margin-top: 16px;
+        font-size: 13px;
+        min-height: 20px;
+      }
+      .status.ok { color: #16a34a; }
+      .status.err { color: #dc2626; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Microphone Permission</h1>
+      <p>Click the button below and allow microphone access when Chrome asks. This only needs to be done once.</p>
+      <button id="allowBtn">Allow Microphone</button>
+      <div id="status" class="status"></div>
+    </div>
+    <script src="permissions.js"></script>
+  </body>
+</html>

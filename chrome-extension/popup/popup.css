@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #fff7ed;
+  color: #6b4f3f;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+h1 {
+  font-size: 18px;
+  color: #7c2d12;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #9a7b6a;
+  margin-bottom: 6px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7c2d12;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(194, 65, 12, 0.18);
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #6b4f3f;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #ea580c;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #ea580c;
+  color: #fff7ed;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+button:hover {
+  background: #f97316;
+}
+
+.status {
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+  color: #16a34a;
+}
+
+.status.error {
+  color: #dc2626;
+}
+
+.shortcut-hint {
+  font-size: 11px;
+  color: #9a7b6a;
+  text-align: center;
+  margin-top: 6px;
+}
+
+kbd {
+  background: #fef3c7;
+  border: 1px solid #d4a574;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn-secondary {
+  background: #fffaf0;
+  color: #7c2d12;
+  border: 1px solid rgba(194, 65, 12, 0.18);
+}
+
+.btn-secondary:hover {
+  background: #fff1e6;
+}
+
+.connection-status {
+  font-size: 12px;
+  min-height: 18px;
+  margin-top: 2px;
+}
+
+.connection-status.connected {
+  color: #16a34a;
+}
+
+.connection-status.disconnected {
+  color: #dc2626;
+}
+
+.connection-status.connecting {
+  color: #9a7b6a;
+}
+
+.local-hint {
+  font-size: 11px;
+  color: #9a7b6a;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.local-hint code {
+  background: #fef3c7;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+#apiSection,
+#localSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,26 @@
+# Environment
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Models
+*.bin
+*.pt
+*.safetensors
+
+# Node
+node_modules/
+
+# Claude
+.claude/
