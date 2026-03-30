@@ -80,12 +80,13 @@ def _download_and_load_model(hf_token: str | None = None):
     token = hf_token or os.environ.get("HF_TOKEN") or None
 
     try:
-        processor = AutoProcessor.from_pretrained(MODEL_ID, token=token)
+        processor = AutoProcessor.from_pretrained(MODEL_ID, token=token, trust_remote_code=True)
         model = AutoModelForSpeechSeq2Seq.from_pretrained(
             MODEL_ID,
             torch_dtype=torch_dtype,
             low_cpu_mem_usage=True,
             token=token,
+            trust_remote_code=True,
         ).to(device)
         model_status = "ready"
         logger.info("Model loaded on %s", device)
@@ -118,7 +119,7 @@ async def download_model(hf_token: str | None = Form(None)):
 async def transcribe(
     file: UploadFile = File(...),
     model_name: str = Form("cohere-transcribe-03-2026", alias="model"),
-    language: str = Form("es"),
+    language: str = Form("en"),
 ):
     if model_status != "ready":
         raise HTTPException(

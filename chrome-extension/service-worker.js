@@ -43,7 +43,7 @@ async function closeOffscreen() {
 async function getSettings() {
   const defaults = {
     apiKey: "",
-    language: "es",
+    language: "en",
     chunkDuration: 1,
     transcriptionMode: "api",
     localServerUrl: "http://localhost:8765",

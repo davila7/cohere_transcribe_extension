@@ -5,18 +5,28 @@ Runs the **CohereLabs/cohere-transcribe-03-2026** model locally and exposes an H
 ## Requirements
 
 - Python 3.10+
+- PyTorch >= 2.4 and Transformers >= 4.52
 - ~4 GB disk space (model download on first run)
 - GPU recommended (CUDA) but CPU works too
+- A [HuggingFace token](https://huggingface.co/settings/tokens) with access to the [gated model](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
 
 ## Setup
 
 ```bash
 cd local-server
 pip install -r requirements.txt
-python server.py
+HF_TOKEN=hf_your_token python server.py
 ```
 
-The server starts on `http://localhost:8765`. The first run downloads the model from HuggingFace.
+The server starts on `http://localhost:8765`. The model is downloaded on demand via the `/v1/model/download` endpoint.
+
+## Download the model
+
+After the server is running, trigger the model download (~4 GB):
+
+```bash
+curl -X POST http://localhost:8765/v1/model/download
+```
 
 ## Endpoint
 
@@ -36,5 +46,5 @@ Response: { "text": "transcribed text" }
 
 ```
 GET /health
-→ { "status": "ok", "model": "...", "device": "cuda|cpu" }
+→ { "status": "ok", "model": "...", "device": "cuda|cpu", "model_status": "ready|not_downloaded" }
 ```
